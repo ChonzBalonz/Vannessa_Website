@@ -1,0 +1,130 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+:root {
+  --bronze-50: #fdf8f6;
+  --bronze-100: #f2e8e5;
+  --bronze-200: #eaddd7;
+  --bronze-300: #e0cec7;
+  --bronze-400: #d2bab0;
+  --bronze-500: #bfa094;
+  --bronze-600: #a18072;
+  --bronze-700: #977669;
+  --bronze-800: #846358;
+  --bronze-900: #43302b;
+  --gold-50: #fffbeb;
+  --gold-100: #fef3c7;
+  --gold-200: #fde68a;
+  --gold-300: #fcd34d;
+  --gold-400: #fbbf24;
+  --gold-500: #f59e0b;
+  --gold-600: #d97706;
+  --gold-700: #b45309;
+  --gold-800: #92400e;
+  --gold-900: #78350f;
+}
+
+@theme inline {
+  --color-background: #ffffff;
+  --color-foreground: #1f2937;
+  --font-sans: 'Inter', sans-serif;
+  --font-inter: 'Inter', sans-serif;
+}
+
+@layer base {
+  * {
+    @apply border-gray-200;
+  }
+  body {
+    @apply text-gray-900;
+    font-family: 'Inter', sans-serif;
+    background: 
+      linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.95) 0%,
+        rgba(255, 255, 255, 0.85) 25%,
+        rgba(255, 255, 255, 0.7) 50%,
+        rgba(255, 255, 255, 0.4) 75%,
+        rgba(255, 255, 255, 0.1) 100%
+      ),
+      linear-gradient(
+        45deg,
+        rgba(251, 191, 36, 0.1) 0%,
+        rgba(251, 191, 36, 0.05) 50%,
+        rgba(255, 255, 255, 0.02) 100%
+      ),
+      url('/background.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    min-height: 100vh;
+  }
+  
+  @keyframes backgroundShift {
+    0%, 100% {
+      background-position: center center;
+    }
+    50% {
+      background-position: center 60%;
+    }
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-gradient-to-r from-amber-600 to-amber-700 hover:from-amber-700 hover:to-amber-800 text-white font-semibold py-3 px-8 rounded-lg transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5;
+  }
+  
+  .btn-secondary {
+    @apply bg-white border-2 border-amber-600 text-amber-700 hover:bg-amber-50 font-semibold py-3 px-8 rounded-lg transition-all duration-300;
+  }
+  
+  .text-gradient {
+    @apply bg-gradient-to-r from-amber-700 to-amber-900 bg-clip-text text-transparent;
+  }
+  
+  .card-luxury {
+    @apply bg-white rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 border border-gray-100 overflow-hidden;
+  }
+  
+  .fade-in {
+    animation: fadeIn 0.3s ease-in-out;
+  }
+  
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  .hero-fade-overlay {
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.9) 0%,
+      rgba(255, 255, 255, 0.8) 30%,
+      rgba(255, 255, 255, 0.6) 60%,
+      rgba(255, 255, 255, 0.3) 85%,
+      rgba(255, 255, 255, 0.1) 100%
+    );
+  }
+  
+  .content-fade-bg {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+  
+  .minimal-bg {
+    background: linear-gradient(
+      135deg,
+      rgba(248, 250, 252, 0.98) 0%,
+      rgba(241, 245, 249, 0.95) 100%
+    );
+  }
+}
